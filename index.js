@@ -1,17 +1,28 @@
-// clean-error-maker
+// index.js
 
-function httpError(status = 500, message = "Something went wrong", data = null) {
-  const error = new Error(message);
+const HttpError = require("./errors");
 
-  error.status = status;
-  error.success = false;
-  error.timestamp = new Date().toISOString();
+const errors = {
+  badRequest: (msg = "Bad Request", data) =>
+    new HttpError(400, msg, "BAD_REQUEST", data),
 
-  if (data) {
-    error.data = data;
-  }
+  unauthorized: (msg = "Unauthorized") =>
+    new HttpError(401, msg, "UNAUTHORIZED"),
 
-  return error;
-}
+  forbidden: (msg = "Forbidden") =>
+    new HttpError(403, msg, "FORBIDDEN"),
 
-export default { httpError };
+  notFound: (msg = "Resource Not Found") =>
+    new HttpError(404, msg, "NOT_FOUND"),
+
+  conflict: (msg = "Conflict", data) =>
+    new HttpError(409, msg, "CONFLICT", data),
+
+  internal: (msg = "Internal Server Error") =>
+    new HttpError(500, msg, "INTERNAL_ERROR"),
+};
+
+module.exports = {
+  HttpError,
+  ...errors,
+};
