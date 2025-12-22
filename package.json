@@ -1,6 +1,6 @@
 {
   "name": "clean-error-maker",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A tiny utility to create consistent and structured HTTP errors for Node.js and Express applications.",
   "main": "index.js",
   "type": "module",
