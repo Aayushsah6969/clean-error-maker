@@ -2,27 +2,30 @@
 
 const HttpError = require("./errors");
 
-const errors = {
-  badRequest: (msg = "Bad Request", data) =>
-    new HttpError(400, msg, "BAD_REQUEST", data),
+const badRequest = (message = "Bad Request", data = null) =>
+  new HttpError(400, message, "BAD_REQUEST", data);
 
-  unauthorized: (msg = "Unauthorized") =>
-    new HttpError(401, msg, "UNAUTHORIZED"),
+const unauthorized = (message = "Unauthorized") =>
+  new HttpError(401, message, "UNAUTHORIZED");
 
-  forbidden: (msg = "Forbidden") =>
-    new HttpError(403, msg, "FORBIDDEN"),
+const forbidden = (message = "Forbidden") =>
+  new HttpError(403, message, "FORBIDDEN");
 
-  notFound: (msg = "Resource Not Found") =>
-    new HttpError(404, msg, "NOT_FOUND"),
+const notFound = (message = "Resource Not Found") =>
+  new HttpError(404, message, "NOT_FOUND");
 
-  conflict: (msg = "Conflict", data) =>
-    new HttpError(409, msg, "CONFLICT", data),
+const conflict = (message = "Conflict", data = null) =>
+  new HttpError(409, message, "CONFLICT", data);
 
-  internal: (msg = "Internal Server Error") =>
-    new HttpError(500, msg, "INTERNAL_ERROR"),
-};
+const internal = (message = "Internal Server Error") =>
+  new HttpError(500, message, "INTERNAL_ERROR");
 
 module.exports = {
   HttpError,
-  ...errors,
+  badRequest,
+  unauthorized,
+  forbidden,
+  notFound,
+  conflict,
+  internal,
 };
