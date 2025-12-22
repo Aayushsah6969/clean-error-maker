@@ -1,6 +1,6 @@
 # clean-error-maker
 
-A tiny utility for creating consistent, structured HTTP errors in Node.js and Express.
+A tiny utility for creating consistent, structured HTTP errors in Node.js and Express-js.
 
 ## Installation
 

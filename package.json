@@ -4,6 +4,7 @@
   "description": "A tiny utility to create consistent and structured HTTP errors for Node.js and Express applications.",
   "main": "index.js",
   "type": "module",
+  "files": ["index.js"],
   "keywords": [
     "http-error",
     "error",
