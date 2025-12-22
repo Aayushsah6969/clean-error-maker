@@ -34,6 +34,7 @@ throw httpError(404, "User not found");
 throw httpError(400, "Invalid input", { field: "email" });
 ```
 
+
 ## Why Use This?
 
 * Consistent error structure
